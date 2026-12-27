@@ -1,17 +1,283 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millicas</title>
 <meta name="claude:search" content="Millicas record label website with Spotify release links, what the label offers artists, demo questions and a newsletter signup preview. Dark, monospace, single page.">
-<link rel="stylesheet" href="colors.css">
-<link rel="stylesheet" href="main.css">
-<link rel="stylesheet" href="extras.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --raised: #1a1a1a;
+  --border: #222222;
+  --text: #ffffff;
+  --white: #ffffff;
+  --muted: #999999;
+  --accent: #0099ff;
+  --accent-soft: #0099ff1a;
+  --success: #3ecf8e;
+  --warning: #f5a623;
+  --black: #0a0a0a;
+  --transparent: transparent;
+}
+</style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap");
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.6 "Geist Mono", ui-monospace, monospace;
+}
+main {
+  width: min(100%, 640px);
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.grid .card:hover {
+  border-color: #444444;
+  transform: translateY(-2px);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--raised);
+  font-size: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.wide {
+  grid-column: span 2;
+}
+.full {
+  grid-column: 1 / -1;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover {
+  border-color: var(--muted);
+}
+.btn.primary {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
+}
+.btn.primary:hover {
+  opacity: 0.85;
+}
+.btn.dotted {
+  border: 1px dashed #555555;
+  background: var(--transparent);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+.badge {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  transform: rotate(-6deg);
+}
+.badge.ok {
+  background: #3ecf8e1a;
+  color: var(--success);
+  transform: rotate(4deg);
+}
+.badge.warn {
+  background: #f5a6231a;
+  color: var(--warning);
+  transform: rotate(-3deg);
+}
+
+.toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.toggle input {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--border);
+  cursor: pointer;
+}
+.toggle input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: left 0.2s;
+}
+.toggle input:checked {
+  background: var(--accent);
+}
+.toggle input:checked::after {
+  left: 21px;
+}
+
+details {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+details:last-child {
+  border: 0;
+}
+summary {
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .wide {
+    grid-column: auto;
+  }
+}
+
+</style>
+<style>
+/* additions on top of colors.css and main.css */
+main { width: min(100%, 720px); }
+.hero { text-align: center; padding: 32px 0 40px; }
+.hero .avatar { margin: 0 auto 20px; border: 1px solid var(--border); }
+.hero h1 { font-size: clamp(40px, 11vw, 80px); letter-spacing: -0.05em; }
+.hero p { font-size: 15px; margin-top: 8px; }
+.hero .buttons { justify-content: center; margin-top: 24px; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.section-title { margin: 24px 0 0; }
+.release { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.release h2 { margin: 0; }
+.release .btn { margin-top: auto; }
+.cover { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; }
+.cover::after {
+  content: ""; width: 72%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg) 0 3%, var(--tone) 4% 22%, transparent 23%),
+    repeating-radial-gradient(circle, #050505 0 2px, #1c1c1c 3px 4px);
+  transition: transform 0.8s;
+}
+.release:hover .cover::after { transform: rotate(120deg) scale(1.04); }
+.blue { --tone: var(--accent); background: var(--accent-soft); }
+.green { --tone: var(--success); background: #3ecf8e1a; }
+.amber { --tone: var(--warning); background: #f5a6231a; }
+.offer h2 { margin-bottom: 6px; }
+@media (max-width: 560px) { .release .cover { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+
+</head>
+<body>
 <main>
   <header class="hero">
     <div class="avatar" aria-hidden="true">M</div>
     <h1>Millicas</h1>
     <p>A record label for artists.</p>
     <div class="buttons">
-      <a class="btn primary" href="#demos">Send a demo</a>
+      <a class="btn primary" href="#contact">Send a demo</a>
       <a class="btn" href="#releases">Listen</a>
     </div>
   </header>
@@ -25,17 +291,17 @@
     <h2 class="full section-title" id="releases">Listen</h2>
     <article class="card release">
       <div class="cover blue" aria-hidden="true"></div>
-      <h2>out classed</h2>
+      <h2>Track one</h2>
       <a class="btn" href="https://open.spotify.com/track/2bEFg2p4c0JqeAtl7QiOyx" target="_blank" rel="noopener">Listen on Spotify</a>
     </article>
     <article class="card release">
       <div class="cover green" aria-hidden="true"></div>
-      <h2>dogshit</h2>
+      <h2>Track two</h2>
       <a class="btn" href="https://open.spotify.com/track/769V58Thql28D23EY6IPg0" target="_blank" rel="noopener">Listen on Spotify</a>
     </article>
     <article class="card release">
       <div class="cover amber" aria-hidden="true"></div>
-      <h2>glory</h2>
+      <h2>Track three</h2>
       <a class="btn" href="https://open.spotify.com/track/2TCeN02j3yrFIechzqUH8y" target="_blank" rel="noopener">Listen on Spotify</a>
     </article>
 
@@ -69,6 +335,12 @@
       </details>
     </section>
 
+    <h2 class="full section-title" id="contact">Contact</h2>
+    <section class="card full">
+      <p>Demos and questions:</p>
+      <p><a href="mailto:mm@mmmmmmmmmmmmmmmmmmmmm.com" style="color: var(--accent); overflow-wrap: anywhere">mm@mmmmmmmmmmmmmmmmmmmmm.com</a></p>
+    </section>
+
     <section class="card full">
       <form class="field" id="signup">
         <label for="email">Get release news</label>
@@ -85,8 +357,8 @@
 <script>
   document.getElementById('signup').addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('msg').textContent = 'Sent you will hear back soon.';
+    document.getElementById('msg').textContent = 'Signups aren\'t connected yet, so your email was not saved.';
   });
 </script>
-
-</body></html>
+</body>
+</html>
