@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Millicas</title>
+<meta name="claude:search" content="Millicas record label website with Spotify release links, what the label offers artists, demo questions and a newsletter signup preview. Dark, monospace, single page.">
+<link rel="stylesheet" href="colors.css">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="extras.css">
+
+<main>
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">M</div>
+    <h1>Millicas</h1>
+    <p>A record label for artists.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#demos">Send a demo</a>
+      <a class="btn" href="#releases">Listen</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card full">
+      <h2>About</h2>
+      <p>Millicas is an independent label built around the people making the music. We back artists with a clear voice and help their songs travel further, while the sound stays theirs.</p>
+    </section>
+
+    <h2 class="full section-title" id="releases">Listen</h2>
+    <article class="card release">
+      <div class="cover blue" aria-hidden="true"></div>
+      <h2>out classed</h2>
+      <a class="btn" href="https://open.spotify.com/track/2bEFg2p4c0JqeAtl7QiOyx" target="_blank" rel="noopener">Listen on Spotify</a>
+    </article>
+    <article class="card release">
+      <div class="cover green" aria-hidden="true"></div>
+      <h2>dogshit</h2>
+      <a class="btn" href="https://open.spotify.com/track/769V58Thql28D23EY6IPg0" target="_blank" rel="noopener">Listen on Spotify</a>
+    </article>
+    <article class="card release">
+      <div class="cover amber" aria-hidden="true"></div>
+      <h2>glory</h2>
+      <a class="btn" href="https://open.spotify.com/track/2TCeN02j3yrFIechzqUH8y" target="_blank" rel="noopener">Listen on Spotify</a>
+    </article>
+
+    <h2 class="full section-title">What artists get</h2>
+    <section class="card offer">
+      <h2>Release</h2>
+      <p>We help plan your release, from artwork to getting it on streaming services.</p>
+    </section>
+    <section class="card offer">
+      <h2>Promotion</h2>
+      <p>We work with you to put your music in front of new listeners.</p>
+    </section>
+    <section class="card offer">
+      <h2>Fair terms</h2>
+      <p>Splits and rights are talked through clearly before anything is signed.</p>
+    </section>
+
+    <h2 class="full section-title" id="demos">Demos</h2>
+    <section class="card full">
+      <details>
+        <summary>What should I send?</summary>
+        <p>Two or three private streaming links, your artist name and a short note about you.</p>
+      </details>
+      <details>
+        <summary>Does it need to be finished?</summary>
+        <p>No. A strong rough mix is enough to hear the idea.</p>
+      </details>
+      <details>
+        <summary>When will I hear back?</summary>
+        <p>We listen as time allows and reply if it's a fit.</p>
+      </details>
+    </section>
+
+    <section class="card full">
+      <form class="field" id="signup">
+        <label for="email">Get release news</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <div><button class="btn primary" type="submit">Sign up</button></div>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <footer>© 2026 Millicas</footer>
+</main>
+
+<script>
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('msg').textContent = 'Sent you will hear back soon.';
+  });
+</script>
+
+</body></html>
